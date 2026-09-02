@@ -1,31 +1,18 @@
 import requests
 
- 
-
 # Trivia API endpoint
 
 url = "https://opentdb.com/api.php?amount=5&type=multiple"  # Fetch 5 questions
 
- 
-
-# Send GET request to fetch trivia questions
-
+ # Send GET request to fetch trivia questions
 response = requests.get(url)
 
- 
-
 # Check if the request was successful
-
 if response.status_code == 200:
-
     trivia_data = response.json()
-
     score = 0
 
- 
-
     # Loop through each trivia question
-
     for i, question_data in enumerate(trivia_data["results"]):
 
         print(f"Question {i + 1}: {question_data['question']}")
@@ -37,16 +24,11 @@ if response.status_code == 200:
         for j, option in enumerate(options):
 
             print(f"{j + 1}. {option}")
-
- 
-
-        # Collect user's answer
+    # Collect user's answer
 
         user_answer = input("Your answer (1/2/3/4): ")
 
- 
-
-        # Check if the answer is correct
+    # Check if the answer is correct
 
         if options[int(user_answer) - 1] == question_data["correct_answer"]:
 
@@ -58,16 +40,10 @@ if response.status_code == 200:
 
             print(f"Wrong! The correct answer was: {question_data['correct_answer']}")
 
- 
 
         print("\n")
 
- 
-
     print(f"Your final score: {score}/{len(trivia_data['results'])}")
-
- 
-
 else:
 
     print("Failed to retrieve trivia")
